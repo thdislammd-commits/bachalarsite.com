@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bachalarsite.com</title>
+    <style>
+        /* Basic CSS Design (Dark Mode) */
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            background-color: #121212; /* Main background black */
+            color: #E0E0E0; /* General text color light white */
+        }
+        .navbar {
+            background-color: #1E1E1E; /* Navbar background slightly lighter black */
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .navbar .logo { 
+            font-size: 24px; 
+            font-weight: bold;
+            color: #00AFFF; /* Logo color change */
+        }
+        .navbar .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            margin-left: 20px;
+        }
+        
+        /* New login button style */
+        .login-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+            background-color: #00AFFF;
+            color: white;
+        }
+        
+        .container {
+            width: 90%;
+            margin: 20px auto;
+        }
+        
+        .search-bar {
+            background-color: #1E1E1E; /* Search bar background */
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .search-bar input {
+            width: 60%;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            background-color: #333; /* Input field background */
+            color: white; /* Input field text color */
+        }
+        .search-bar button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        h2 {
+            color: white; /* Heading color */
+        }
+
+        .listing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .listing-card {
+            background-color: #1E1E1E; /* Card background */
+            border: 1px solid #333; /* Border color change */
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .listing-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .listing-card .content {
+            padding: 15px;
+        }
+        .listing-card h3 {
+            margin: 0 0 10px 0;
+            color: #FFFFFF; /* Card title color */
+        }
+        .listing-card .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00AFFF; /* Rent color change */
+            margin-bottom: 10px;
+        }
+        .listing-card .location {
+            color: #B0B0B0; /* Location color */
+            margin-bottom: 15px;
+        }
+        .listing-card p {
+            color: #E0E0E0; /* Details text color */
+        }
+        .lang-switcher {
+            margin-left: 20px;
+        }
+        .lang-switcher a {
+            color: white;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">bachalarsite.com</div>
+        <div class="nav-links">
+            <a href="post_ad.html" class="login-btn" style="background-color: #28a745;">Post New Ad</a>
+            <a href="login.html" class="login-btn">Login here</a>
+        </div>
+        <div class="lang-switcher">
+            <a href="index_en.html">English</a> | <a href="index_bn.html">বাংলা</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="search-bar">
+            <form id="search-form">
+                <input type="text" id="search-input" placeholder="Search by area (e.g., Dhanmondi, Gulshan...)" list="dhaka-locations">
+                <button type="submit">Search</button>
+            </form>
+            <datalist id="dhaka-locations">
+                <option value="Adabor">
+                <option value="Agargaon">
+                <option value="Aftab Nagar">
+                <option value="Banani">
+                <option value="Banasree">
+                <option value="Baridhara">
+                <option value="Bashundhara">
+                <option value="Cantonment area">
+                <option value="Dhanmondi">
+                <option value="Farmgate">
+                <option value="Gulshan">
+                <option value="Hazaribagh">
+                <option value="Jurain">
+                <option value="Khilgaon">
+                <option value="Lalbagh">
+                <option value="Mirpur">
+                <option value="Mohakhali">
+                <option value="Mohammadpur">
+                <option value="Motijheel">
+                <option value="Paltan">
+                <option value="Ramna">
+                <option value="Rampura">
+                <option value="Shahbagh">
+                <option value="Tejgaon">
+                <option value="Uttara">
+                <option value="Ahsan Manzil">
+                <option value="Lalbagh Fort">
+                <option value="Sadarghat">
+                <option value="Shakhari Bazaar">
+                <option value="Islampur">
+                <option value="Chawk Bazaar">
+                <option value="Wari">
+                <option value="Kotwali">
+                <option value="Sutrapur">
+                <option value="Hazaribagh">
+            </datalist>
+        </div>
+
+        <h2>New Advertisements</h2>
+
+        <div class="ad-banner" style="text-align: center; margin-bottom: 20px;">
+            <a href="https://www.effectivegatecpm.com/vvfghp9u9t?key=1a0b0007dd3dd07a57881beb2bfb04e9" target="_blank" rel="noopener noreferrer">
+                <img src="https://via.placeholder.com/728x90.png?text=Advertisement" alt="Advertisement">
+            </a>
+        </div>
+
+        <div class="listing-grid" id="listing-grid">
+            <!-- Listings will be loaded here dynamically from the backend -->
+        </div>
+
+    </div>
+
+    <script>
+        // --- Dynamically Load Listings ---
+
+        // URL of the backend server. 
+        const backendUrl = '';
+
+        const listingGrid = document.getElementById('listing-grid');
+        const searchForm = document.getElementById('search-form');
+        const searchInput = document.getElementById('search-input');
+
+        // Function to create the HTML for a single listing card
+        function createListingCard(listing) {
+            // Use a placeholder image if the listing's image is missing
+            const imageUrl = listing.image || 'https://via.placeholder.com/300x200';
+
+            return `
+                <a href="ad_detail.html?id=${listing.id}" style="text-decoration: none; color: inherit;">
+                    <div class="listing-card">
+                        <img src="${imageUrl}" alt="House photo">
+                        <div class="content">
+                            <h3>${listing.title}</h3>
+                            <div class="price">৳ ${listing.price} / month</div>
+                            <div class="location">${listing.location}</div>
+                            <p>Posted by: ${listing.posted_by}</p>
+                        </div>
+                    </div>
+                </a>
+            `;
+        }
+
+        // Fetch listings from the backend and display them
+        async function fetchAndDisplayListings(query = '') {
+            listingGrid.innerHTML = '<p>Loading...</p>'; // Show loading message
+            
+            let url = `${backendUrl}/listings`;
+            if (query) {
+                url += `?q=${encodeURIComponent(query)}`;
+            }
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const listings = await response.json();
+
+                // Clear any existing content
+                listingGrid.innerHTML = '';
+
+                // If there are no listings, show a message
+                if (listings.length === 0) {
+                    listingGrid.innerHTML = '<p>No listings found.</p>';
+                    return;
+                }
+
+                // Create and append a card for each listing
+                listings.forEach(listing => {
+                    listingGrid.innerHTML += createListingCard(listing);
+                });
+
+            } catch (error) {
+                console.error('Failed to fetch listings:', error);
+                // Display a user-friendly error message
+                listingGrid.innerHTML = '<p style="color:red;">Could not load listings. Is the backend server running?</p>';
+            }
+        }
+
+        // Event listener for the search form
+        searchForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Prevent default form submission
+            const query = searchInput.value.trim();
+            fetchAndDisplayListings(query);
+        });
+
+        // Initial load of all listings when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchAndDisplayListings();
+        });
+    </script>
+
+</body>
+</html>

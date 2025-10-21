@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bachalarsite.com</title>
+    <style>
+        /* এটি বেসিক CSS ডিজাইন (ডার্ক মোড) */
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            background-color: #121212; /* ১. মূল ব্যাকগ্রাউন্ড কালো */
+            color: #E0E0E0; /* ২. সাধারণ লেখার কালার হালকা সাদা */
+        }
+        .navbar {
+            background-color: #1E1E1E; /* নেভবার ব্যাকগ্রাউন্ড সামান্য হালকা কালো */
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .navbar .logo { 
+            font-size: 24px; 
+            font-weight: bold;
+            color: #00AFFF; /* লোগোর কালার পরিবর্তন */
+        }
+        .navbar .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            margin-left: 20px;
+        }
+        
+        /* ৩. নতুন লগইন বাটন স্টাইল */
+        .login-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+            background-color: #00AFFF;
+            color: white;
+        }
+        
+        .container {
+            width: 90%;
+            margin: 20px auto;
+        }
+        
+        .search-bar {
+            background-color: #1E1E1E; /* সার্চ বার ব্যাকগ্রাউন্ড */
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .search-bar input {
+            width: 60%;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            background-color: #333; /* ইনপুট ফিল্ডের ব্যাকগ্রাউন্ড */
+            color: white; /* ইনপুট ফিল্ডে লেখার কালার */
+        }
+        .search-bar button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        h2 {
+            color: white; /* হেডিং কালার */
+        }
+
+        .listing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .listing-card {
+            background-color: #1E1E1E; /* ৩. কার্ডের ব্যাকগ্রাউন্ড */
+            border: 1px solid #333; /* বর্ডার কালার পরিবর্তন */
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .listing-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .listing-card .content {
+            padding: 15px;
+        }
+        .listing-card h3 {
+            margin: 0 0 10px 0;
+            color: #FFFFFF; /* কার্ডের টাইটেল কালার */
+        }
+        .listing-card .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00AFFF; /* ভাড়ার কালার পরিবর্তন */
+            margin-bottom: 10px;
+        }
+        .listing-card .location {
+            color: #B0B0B0; /* লোকেশন কালার */
+            margin-bottom: 15px;
+        }
+        .listing-card p {
+            color: #E0E0E0; /* বিস্তারিত লেখার কালার */
+        }
+        .lang-switcher {
+            margin-left: 20px;
+        }
+        .lang-switcher a {
+            color: white;
+            text-decoration: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">bachalarsite.com</div>
+        <div class="nav-links">
+
+            <a href="login.html" class="login-btn">Login here</a>
+        </div>
+        <div class="lang-switcher">
+            <a href="index_en.html">English</a> | <a href="index_bn.html">বাংলা</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="search-bar">
+            <input type="text" placeholder="এলাকা দিয়ে খুঁজুন (যেমন: ধানমন্ডি, গুলশান...)" list="dhaka-locations">
+            <button>অনুসন্ধান</button>
+            <datalist id="dhaka-locations">
+                <option value="Adabor">
+                <option value="Agargaon">
+                <option value="Aftab Nagar">
+                <option value="Banani">
+                <option value="Banasree">
+                <option value="Baridhara">
+                <option value="Bashundhara">
+                <option value="Cantonment area">
+                <option value="Dhanmondi">
+                <option value="Farmgate">
+                <option value="Gulshan">
+                <option value="Hazaribagh">
+                <option value="Jurain">
+                <option value="Khilgaon">
+                <option value="Lalbagh">
+                <option value="Mirpur">
+                <option value="Mohakhali">
+                <option value="Mohammadpur">
+                <option value="Motijheel">
+                <option value="Paltan">
+                <option value="Ramna">
+                <option value="Rampura">
+                <option value="Shahbagh">
+                <option value="Tejgaon">
+                <option value="Uttara">
+                <option value="Ahsan Manzil">
+                <option value="Lalbagh Fort">
+                <option value="Sadarghat">
+                <option value="Shakhari Bazaar">
+                <option value="Islampur">
+                <option value="Chawk Bazaar">
+                <option value="Wari">
+                <option value="Kotwali">
+                <option value="Sutrapur">
+                <option value="Hazaribagh">
+            </datalist>
+        </div>
+
+        <h2>নতুন বিজ্ঞাপনসমূহ</h2>
+
+        <div class="ad-banner" style="text-align: center; margin-bottom: 20px;">
+            <a href="https://www.effectivegatecpm.com/vvfghp9u9t?key=1a0b0007dd3dd07a57881beb2bfb04e9" target="_blank" rel="noopener noreferrer">
+                <img src="https://via.placeholder.com/728x90.png?text=Advertisement" alt="Advertisement">
+            </a>
+        </div>
+
+        <div class="listing-grid">
+            
+            <a href="ad_detail.html" style="text-decoration: none; color: inherit;">
+                <div class="listing-card">
+                    <img src="https://via.placeholder.com/300x200" alt="বাসার ছবি">
+                    <div class="content">
+                        <h3>আধুনিক ৩ বেডরুমের ফ্ল্যাট</h3>
+                        <div class="price">৳ ২৫,০০০ / মাস</div>
+                        <div class="location">ধানমন্ডি, ঢাকা</div>
+                        <p>পোস্ট করেছেন: John Doe</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="ad_detail.html" style="text-decoration: none; color: inherit;">
+                <div class="listing-card">
+                    <img src="https://via.placeholder.com/300x200" alt="বাসার ছবি">
+                    <div class="content">
+                        <h3>ফ্যামিলি বাসার জন্য ১টি রুম (সাবলেট)</h3>
+                        <div class="price">৳ ৭,০০০ / মাস</div>
+                        <div class="location">উত্তরা, সেক্টর ১০</div>
+                        <p>পোস্ট করেছেন: Jane Smith</p>
+                    </div>
+                </div>
+            </a>
+
+            </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Details - bachalarsite.com</title>
+    <style>
+        /* Basic CSS Design (Dark Mode) */
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            background-color: #121212;
+            color: #E0E0E0;
+        }
+        .navbar {
+            background-color: #1E1E1E;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .navbar .logo { 
+            font-size: 24px; 
+            font-weight: bold;
+            color: #00AFFF;
+        }
+        .container {
+            width: 90%;
+            margin: 20px auto;
+        }
+        .ad-details {
+            background-color: #1E1E1E;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .ad-details h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        .ad-details .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00AFFF;
+            margin-bottom: 20px;
+        }
+        .ad-details .location {
+            color: #B0B0B0;
+            margin-bottom: 20px;
+        }
+        .ad-details .description {
+            line-height: 1.6;
+        }
+        .ad-details .poster-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        .ad-details .poster-info h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">bachalarsite.com</div>
+    </nav>
+    <div class="container">
+        <div class="ad-banner" style="text-align: center; margin-bottom: 20px;">
+            <a href="https://www.effectivegatecpm.com/vvfghp9u9t?key=1a0b0007dd3dd07a57881beb2bfb04e9" target="_blank" rel="noopener noreferrer">
+                <img src="https://via.placeholder.com/728x90.png?text=Advertisement" alt="Advertisement">
+            </a>
+        </div>
+        <div id="ad-details-container" class="ad-details">
+            <!-- Listing details will be loaded here dynamically -->
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script>
+        const detailsContainer = document.getElementById('ad-details-container');
+        const backendUrl = ''; // Relative path for API calls
+
+        // Function to get the listing ID from the URL query parameter
+        function getListingId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        }
+
+        // Function to fetch and display the details of a single listing
+        async function fetchAndDisplayDetails() {
+            const listingId = getListingId();
+            if (!listingId) {
+                detailsContainer.innerHTML = '<p style="color: red;">No listing ID provided.</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${backendUrl}/listings/${listingId}`);
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        detailsContainer.innerHTML = '<p style="color: red;">Listing not found.</p>';
+                    } else {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return;
+                }
+                const listing = await response.json();
+
+                // Use a placeholder image if the listing's image is missing
+                const imageUrl = listing.image || 'https://via.placeholder.com/728x90.png?text=No+Image+Available';
+
+                // Populate the container with the fetched data
+                detailsContainer.innerHTML = `
+                    <img src="${imageUrl}" alt="Property image" style="width: 100%; border-radius: 8px; margin-bottom: 20px;">
+                    <h2>${listing.title}</h2>
+                    <div class="price">৳ ${listing.price} / month</div>
+                    <div class="location">${listing.location}</div>
+                    <div class="description">
+                        <p>${listing.description || 'No description available.'}</p>
+                        <p><strong>Bedrooms:</strong> ${listing.bedrooms || 'N/A'}</p>
+                        <p><strong>Bathrooms:</strong> ${listing.bathrooms || 'N/A'}</p>
+                    </div>
+                    <div class="poster-info">
+                        <h3>Posted by:</h3>
+                        <p><strong>Name:</strong> ${listing.posted_by}</p>
+                        <p><strong>Email:</strong> ${listing.email || 'Not provided'}</p>
+                        <p><strong>Phone:</strong> ${listing.phone || 'Not provided'}</p>
+                    </div>
+                `;
+
+            } catch (error) {
+                console.error('Failed to fetch listing details:', error);
+                detailsContainer.innerHTML = '<p style="color: red;">Could not load listing details. Is the backend server running?</p>';
+            }
+        }
+
+        // Run the function when the page loads
+        document.addEventListener('DOMContentLoaded', fetchAndDisplayDetails);
+    </script>
+    <script type="text/javascript" src="https://www.effectivegatecpm.com/vvfghp9u9t?key=1a0b0007dd3dd07a57881beb2bfb04e9"></script>
+</body>
+</html>

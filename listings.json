@@ -1,0 +1,27 @@
+
+[
+    {
+        "id": 1,
+        "title": "Modern 3 Bedroom Flat",
+        "price": "25,000",
+        "location": "Dhanmondi, Dhaka",
+        "posted_by": "John Doe",
+        "image": "https://via.placeholder.com/300x200"
+    },
+    {
+        "id": 2,
+        "title": "1 Room for Family Home (Sublet)",
+        "price": "7,000",
+        "location": "Uttara, Sector 10",
+        "posted_by": "Jane Smith",
+        "image": "https://via.placeholder.com/300x200"
+    },
+    {
+        "id": 3,
+        "title": "Spacious 2 Bedroom Apartment",
+        "price": "18,000",
+        "location": "Gulshan, Dhaka",
+        "posted_by": "Mike Johnson",
+        "image": "https://via.placeholder.com/300x200"
+    }
+]
